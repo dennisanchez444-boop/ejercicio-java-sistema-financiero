@@ -12,12 +12,21 @@ public class TestBanco {
 
 		Cuenta cuentaCreada = banco.crearCuenta(cliente);
 
-		boolean resultado = banco.depositar(100, cuentaCreada);
-		System.out.println("Resultado: " + resultado);
-		resultado = banco.depositar(-100, cuentaCreada);
-		System.out.println("Resultado: " + resultado);
-		resultado = banco.depositar(80, cuentaCreada);
-		System.out.println("Resultado: " + resultado);
+		boolean resultado = banco.depositar(500, cuentaCreada);
+		System.out.println("Resultado del Deposito: " + resultado);
+		
+
+		boolean retiro;
+
+		System.out.println(" ---- RETIRO ---- ");
+		retiro = banco.retirar(300, cuentaCreada);
+		System.out.println(retiro);
+		
+
+		System.out.println(" ---- RETIRO2 ---- ");
+		retiro = banco.retirar(300, cuentaCreada);
+		System.out.println(retiro);
+	
 	}
 
 }

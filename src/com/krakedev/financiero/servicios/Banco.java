@@ -27,6 +27,17 @@ public class Banco {
 		return true;
 	}
 
+	public boolean retirar(double monto, Cuenta cuenta) {
+		double saldoActual = cuenta.getSaldoActual();
+		if (monto > 0 && monto <= saldoActual) {
+			double nuevoSaldo = saldoActual - monto;
+			cuenta.setSaldoActual(nuevoSaldo);
+			return true;
+		} else {
+			return false;
+		}
+	}
+
 	public int getUltimoCodigo() {
 		return ultimoCodigo;
 	}
