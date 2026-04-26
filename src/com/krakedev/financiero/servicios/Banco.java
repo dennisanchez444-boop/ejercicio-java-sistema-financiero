@@ -1,10 +1,21 @@
 package com.krakedev.financiero.servicios;
 
+import com.krakedev.financiero.entidades.Cliente;
+import com.krakedev.financiero.entidades.Cuenta;
+
 public class Banco {
 	private int ultimoCodigo = 1000;
 
 	public Banco() {
 
+	}
+
+	public Cuenta crearCuenta(Cliente cliente) {
+		String codigoStr = ultimoCodigo + "";
+		Cuenta cuenta = new Cuenta(codigoStr);
+		ultimoCodigo++;
+		cuenta.setPropietario(cliente);
+		return cuenta;
 	}
 
 	public int getUltimoCodigo() {
