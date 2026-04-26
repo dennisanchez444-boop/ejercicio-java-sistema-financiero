@@ -7,15 +7,17 @@ import com.krakedev.financiero.servicios.Banco;
 public class TestBanco {
 
 	public static void main(String[] args) {
-		Cliente cliente1 = new Cliente();
-		Cliente cliente2 = new Cliente("1233456", "DE", "SA");
+		Cliente cliente = new Cliente("1233456", "DE", "SA");
 		Banco banco = new Banco();
 
-		Cuenta cuenta1Creada = banco.crearCuenta(cliente1);
-		cuenta1Creada.imprimir();
+		Cuenta cuentaCreada = banco.crearCuenta(cliente);
 
-		Cuenta cuenta2Creada = banco.crearCuenta(cliente2);
-		cuenta2Creada.imprimir();
+		boolean resultado = banco.depositar(100, cuentaCreada);
+		System.out.println("Resultado: " + resultado);
+		resultado = banco.depositar(-100, cuentaCreada);
+		System.out.println("Resultado: " + resultado);
+		resultado = banco.depositar(80, cuentaCreada);
+		System.out.println("Resultado: " + resultado);
 	}
 
 }
