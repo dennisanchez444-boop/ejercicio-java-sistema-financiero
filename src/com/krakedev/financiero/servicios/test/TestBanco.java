@@ -17,6 +17,9 @@ public class TestBanco {
 
 		// DEPÓSITOS
 		banco.depositar(500, cuenta1);
+		
+		//RETIROS
+		banco.retirar(100, cuenta2);
 
 		// TRANSFERENCIAS
 		System.out.println("\n=== TRANSFERENCIAS ===");
