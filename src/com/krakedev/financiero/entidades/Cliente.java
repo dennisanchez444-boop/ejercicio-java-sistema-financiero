@@ -11,6 +11,10 @@ public class Cliente {
 		this.apellido = apellido;
 	}
 
+	public Cliente() {
+
+	}
+
 	public void imprimir() {
 		String mensaje = "Cedula: " + cedula + "Nombre: " + nombre + "Apellido: " + apellido;
 		System.out.println(mensaje);
