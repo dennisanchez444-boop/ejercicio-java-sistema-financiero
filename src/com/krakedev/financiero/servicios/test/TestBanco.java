@@ -5,28 +5,25 @@ import com.krakedev.financiero.entidades.Cuenta;
 import com.krakedev.financiero.servicios.Banco;
 
 public class TestBanco {
-
 	public static void main(String[] args) {
-		Cliente cliente = new Cliente("1233456", "DE", "SA");
 		Banco banco = new Banco();
 
-		Cuenta cuentaCreada = banco.crearCuenta(cliente);
+		// Crear clientes y cuentas
+		Cliente cliente1 = new Cliente("1111111111", "Ana", "Pérez");
+		Cliente cliente2 = new Cliente("2222222222", "Luis", "Gómez");
 
-		boolean resultado = banco.depositar(500, cuentaCreada);
-		System.out.println("Resultado del Deposito: " + resultado);
-		
+		Cuenta cuenta1 = banco.crearCuenta(cliente1);
+		Cuenta cuenta2 = banco.crearCuenta(cliente2);
 
-		boolean retiro;
+		// DEPÓSITOS
+		banco.depositar(500, cuenta1);
 
-		System.out.println(" ---- RETIRO ---- ");
-		retiro = banco.retirar(300, cuentaCreada);
-		System.out.println(retiro);
-		
+		// TRANSFERENCIAS
+		System.out.println("\n=== TRANSFERENCIAS ===");
+		boolean resultado = banco.transferir(200, cuenta1, cuenta2);
+		System.out.println("valor Trasferencia 1: " + resultado);
+		resultado = banco.transferir(1000, cuenta1, cuenta2);
+		System.out.println("valor Trasferencia 2: " + resultado);
 
-		System.out.println(" ---- RETIRO2 ---- ");
-		retiro = banco.retirar(300, cuentaCreada);
-		System.out.println(retiro);
-	
 	}
-
 }

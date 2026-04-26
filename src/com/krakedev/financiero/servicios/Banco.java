@@ -38,6 +38,19 @@ public class Banco {
 		}
 	}
 
+	public boolean transferir(double monto, Cuenta origen, Cuenta destino) {
+		if (monto > 0 && origen.getSaldoActual() >= monto) {
+
+			double saldoorigen = origen.getSaldoActual();
+			origen.setSaldoActual(saldoorigen - monto);
+
+			double saldoDestino = destino.getSaldoActual();
+			destino.setSaldoActual(saldoDestino + monto);
+			return true;
+		}
+		return false;
+	}
+
 	public int getUltimoCodigo() {
 		return ultimoCodigo;
 	}
